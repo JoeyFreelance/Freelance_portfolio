@@ -635,6 +635,99 @@
     .foot-links a { color: rgba(248, 239, 225, 0.75); text-decoration: none; margin-left: 1.5rem; }
     .foot-links a:hover { color: var(--brass); }
 
+        /* ---------- Work ---------- */
+    .work { background: var(--paper); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brass);
+      box-shadow: 0 18px 40px rgba(61, 42, 31, 0.12);
+    }
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .t-barber { background: radial-gradient(circle at 80% 20%, rgba(224,169,67,0.35), transparent 55%), linear-gradient(140deg, #2a1b14, #4a2e20); }
+    .t-build  { background: radial-gradient(circle at 20% 80%, rgba(42,27,20,0.35), transparent 55%), linear-gradient(140deg, #b5522a, #e0a943); }
+    .t-cafe   { background: radial-gradient(circle at 75% 75%, rgba(224,169,67,0.3), transparent 55%), linear-gradient(140deg, #4f5630, #7d8650); }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.7rem 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+    }
+    .browser-bar i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .browser-bar span {
+      margin-left: 0.6rem;
+      flex: 1;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 0.15rem 0.6rem;
+    }
+    .thumb-title {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      color: #fff;
+      transition: transform 0.5s ease;
+    }
+    .work-card:hover .thumb-title { transform: scale(1.06); }
+    .work-info {
+      padding: 1.5rem 1.6rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .work-type { font-size: 0.88rem; font-weight: 500; color: var(--wine); margin-bottom: 0.3rem; }
+    .work-info h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; margin-bottom: 0.4rem; }
+    .work-info p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .work-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .work-link .arrow { color: var(--wine); transition: transform 0.25s ease; }
+    .work-card:hover .work-link .arrow { transform: translateX(5px); }
+
+    @media (max-width: 980px) {
+      .work-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
     /* ---------- Reveal ---------- */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
@@ -701,6 +794,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#process">How it works</a></li>
         <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact" class="btn btn-brass">Get in touch</a></li>
@@ -927,6 +1021,60 @@
       </div>
     </section>
 
+        <!-- ================= WORK ================= -->
+    <section id="work" class="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Website work</span>
+            <h2>A few things <em>I've built.</em></h2>
+          </div>
+          <p class="lead">Demo sites for different kinds of local business, each designed and built from scratch.</p>
+        </div>
+
+        <div class="work-grid">
+          <a class="work-card reveal" href="https://joeyfreelance.github.io/Barber_Web_Demo" target="_blank" rel="noopener">
+            <div class="work-thumb t-barber">
+              <div class="browser-bar"><i></i><i></i><i></i><span>Barbershop</span></div>
+              <div class="thumb-title">Barbershop</div>
+            </div>
+            <div class="work-info">
+              <span class="work-type">Barbershop</span>
+              <h3>Bold and modern</h3>
+              <p>Services, prices and booking, styled for a sharp local barber.</p>
+              <span class="work-link">View site <span class="arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="work-card reveal" href="https://joeyfreelance.github.io/construction_web_demo/" target="_blank" rel="noopener">
+            <div class="work-thumb t-build">
+              <div class="browser-bar"><i></i><i></i><i></i><span>Construction</span></div>
+              <div class="thumb-title">Construction</div>
+            </div>
+            <div class="work-info">
+              <span class="work-type">Construction firm</span>
+              <h3>Solid and trustworthy</h3>
+              <p>Projects, services and quote requests for a building company.</p>
+              <span class="work-link">View site <span class="arrow">→</span></span>
+            </div>
+          </a>
+
+          <a class="work-card reveal" href="https://joeyfreelance.github.io/cafe_demo_web/" target="_blank" rel="noopener">
+            <div class="work-thumb t-cafe">
+              <div class="browser-bar"><i></i><i></i><i></i><span>Café</span></div>
+              <div class="thumb-title">Café</div>
+            </div>
+            <div class="work-info">
+              <span class="work-type">Café</span>
+              <h3>Warm and welcoming</h3>
+              <p>Menu, opening hours and location for a neighbourhood café.</p>
+              <span class="work-link">View site <span class="arrow">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+     
     <!-- ================= ABOUT ================= -->
     <section id="about" class="about">
       <div class="wrap about-grid">

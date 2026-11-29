@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joey Loveland | Remote Business Support – West Sussex, UK</title>
+  <meta name="description" content="Remote support for small businesses: WhatsApp AI customer assistants, revenue and cost tracking, admin and websites. Based in West Sussex, working UK-wide.">
+  <link rel="canonical" href="https://joeyloveland.com/">
+  <meta property="og:title" content="Joey Loveland | Remote Business Support">
+  <meta property="og:description" content="Your remote right hand for the behind-the-scenes running of your business.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joeyloveland.com/">
+  <meta property="og:image" content="profilepic.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #2a1b14;        /* dark bark brown */
+      --night-2: #3a261c;
+      --wine: #b5522a;         /* burnt orange / rust */
+      --wine-deep: #8f3d1d;
+      --brass: #e0a943;        /* mustard / golden leaf */
+      --brass-light: #edc26e;
+      --moss: #6b7340;         /* olive moss */
+      --ivory: #f8efe1;
+      --ivory-2: #f1e2cb;
+      --paper: #fcf7ef;
+      --ink: #3d2a1f;          /* soft brown text */
+      --muted: #85695a;
+      --rule: #e6d3b8;
+      --rule-dark: rgba(248, 239, 225, 0.14);
+      --max: 1160px;
+      --serif: "DM Serif Display", Georgia, serif;
+      --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    p { margin: 0 0 1em; }
+
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.45em;
+    }
+    h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
+    h2 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); }
+    h1 em, h2 em { font-style: italic; color: var(--wine); }
+    .hero h1 em, .dark h2 em { color: var(--brass); }
+    .hero .label { color: var(--brass); }
+    h3 {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.5em;
+    }
+
+    .wrap { width: min(var(--max), 100% - 3rem); margin-inline: auto; }
+    section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--wine);
+      margin-bottom: 1.2rem;
+    }
+    .label::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+    .dark .label { color: var(--brass); }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 58ch; font-weight: 300; }
+    .dark { background: var(--night); color: var(--ivory); }
+    .dark .lead { color: rgba(248, 239, 225, 0.72); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 1.6rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .btn .arrow { transition: transform 0.25s ease; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-brass { background: var(--brass); color: var(--night); }
+    .btn-brass:hover { background: var(--brass-light); }
+    .btn-line { border-color: rgba(248, 239, 225, 0.35); color: var(--ivory); background: transparent; }
+    .btn-line:hover { border-color: var(--brass); color: var(--brass); }
+    .btn-wine { background: var(--wine); color: var(--ivory); }
+    .btn-wine:hover { background: var(--wine-deep); }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      color: var(--ivory);
+      transition: background 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      background: rgba(42, 27, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--rule-dark);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .logo i { color: var(--brass); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: rgba(248, 239, 225, 0.8);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--brass); }
+    .nav-links .btn { padding: 0.65rem 1.2rem; color: var(--night); }
+    .nav-links .btn:hover { color: var(--night); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: var(--ivory);
+      margin: 6px 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: calc(78px + clamp(4rem, 9vw, 7rem)) 0 clamp(4.5rem, 9vw, 7rem);
+      background:
+        radial-gradient(ellipse 70% 60% at 85% 10%, rgba(181, 82, 42, 0.75), transparent 60%),
+        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(224, 169, 67, 0.16), transparent 60%),
+        radial-gradient(ellipse 40% 40% at 45% 110%, rgba(107, 115, 64, 0.35), transparent 70%),
+        var(--night);
+      color: var(--ivory);
+    }
+        .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .hero .lead { color: rgba(248, 239, 225, 0.75); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .hero-meta div { font-size: 0.88rem; color: rgba(248, 239, 225, 0.6); }
+    .hero-meta strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+
+    /* Message log */
+    .log {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--rule-dark);
+      background: rgba(58, 38, 28, 0.7);
+      backdrop-filter: blur(6px);
+    }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.3rem;
+      border-bottom: 1px solid var(--rule-dark);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: rgba(248, 239, 225, 0.55);
+    }
+    .live { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--brass); }
+    .live::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      animation: pulse 1.8s infinite;
+    }
+    .log-body {
+      padding: 1.4rem 1.3rem;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .msg {
+      padding-left: 1rem;
+      border-left: 2px solid rgba(248, 239, 225, 0.25);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: rise 0.4s ease forwards;
+    }
+    .msg.out { border-left-color: var(--brass); }
+    .msg .who {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+      color: rgba(248, 239, 225, 0.5);
+      margin-bottom: 0.25rem;
+    }
+    .msg.out .who { color: var(--brass); }
+    .msg p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: rgba(248, 239, 225, 0.92); }
+    .typing-line {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--brass);
+      letter-spacing: 0.02em;
+    }
+    .typing-line::after { content: "…"; animation: blink 1.2s ease-in-out infinite; }
+    .log-foot {
+      padding: 0.9rem 1.3rem;
+      border-top: 1px solid var(--rule-dark);
+      font-size: 0.8rem;
+      color: rgba(248, 239, 225, 0.5);
+    }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes blink { 50% { opacity: 0.2; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ---------- Pain points ---------- */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule);
+      margin-top: 3rem;
+    }
+    .pain {
+      padding: 2.2rem 2.5rem 2.2rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+    }
+    .pain:nth-child(odd) { border-right: 1px solid var(--rule); }
+    .pain:nth-child(even) { padding-left: 2.5rem; }
+    .pain .num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--wine);
+      padding-top: 0.5rem;
+    }
+    .pain .q {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .pain p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+    /* ---------- Services ---------- */
+    .services { background: var(--paper); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+    .section-head h2 { margin: 0; }
+    .section-head .lead { margin: 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .service {
+      background: var(--paper);
+      padding: 2.6rem;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+    .service:hover { background: #fff; }
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+    .service-top svg { width: 34px; height: 34px; color: var(--moss); }
+    .service-top .idx { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); }
+    .service h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 0.7rem; }
+    .service > p { color: var(--muted); }
+    .service ul {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+    }
+    .service li {
+      font-size: 0.94rem;
+      padding: 0.6rem 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      gap: 0.8rem;
+    }
+    .service li::before {
+      content: "—";
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+    .service.featured { background: var(--wine); color: var(--ivory); }
+    .service.featured:hover { background: var(--wine-deep); }
+    .service.featured > p { color: rgba(248, 239, 225, 0.78); }
+    .service.featured .service-top svg { color: var(--brass); }
+    .service.featured .idx { color: var(--brass); }
+    .service.featured li { border-top-color: rgba(248, 239, 225, 0.18); }
+
+    /* ---------- Process ---------- */
+    .process {
+      background:
+        radial-gradient(ellipse 60% 80% at 100% 0%, rgba(181, 82, 42, 0.55), transparent 60%),
+        var(--night);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule-dark);
+    }
+    .step {
+      padding: 2.2rem 2rem 0 0;
+      position: relative;
+    }
+    .step + .step { padding-left: 2rem; border-left: 1px solid var(--rule-dark); }
+    .step .n {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 3.4rem;
+      line-height: 1;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 1.4rem;
+    }
+    .step h3 { color: var(--ivory); }
+    .step p { color: rgba(248, 239, 225, 0.68); font-size: 0.96rem; }
+
+    /* ---------- Pricing ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .options { border-top: 1px solid var(--ink); }
+    .option {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .option .num { font-family: var(--serif); font-size: 1.3rem; color: var(--wine); padding-top: 0.3rem; }
+    .option strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; margin-bottom: 0.3rem; }
+    .option span { color: var(--muted); font-size: 0.97rem; }
+
+    /* ---------- About ---------- */
+    .about { background: var(--ivory-2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .photo-frame { position: relative; max-width: 400px; }
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -16px 16px 16px -16px;
+      border-radius: 16px;
+      border: 1px solid var(--brass);
+      z-index: 0;
+    }
+    .photo-frame img,
+    .photo-fallback {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: var(--wine);
+      border-radius: 16px;
+    }
+    .photo-fallback {
+      display: none;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-style: italic;
+      color: var(--brass);
+    }
+    .photo-caption {
+      position: relative;
+      z-index: 1;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--ink);
+      margin-top: 2.2rem;
+    }
+    .fact { padding: 1.1rem 1rem 0 0; }
+    .fact + .fact { padding-left: 1rem; border-left: 1px solid var(--rule); }
+    .fact dt { font-family: var(--sans); font-size: 0.88rem; font-weight: 500; color: var(--wine); margin-bottom: 0.3rem; }
+    .fact dd { margin: 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+
+    /* ---------- FAQ ---------- */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .faq-list { border-top: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1.5rem 0;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      line-height: 1.2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      transition: color 0.2s ease;
+    }
+    summary:hover { color: var(--wine); }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 12px; height: 12px;
+      border-right: 1.5px solid var(--wine);
+      border-bottom: 1.5px solid var(--wine);
+      transform: rotate(45deg) translate(-3px, -3px);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { transform: rotate(-135deg); }
+    details p { margin: 0 0 1.6rem; color: var(--muted); max-width: 62ch; }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      background:
+        radial-gradient(ellipse 60% 70% at 0% 100%, rgba(181, 82, 42, 0.6), transparent 60%),
+        var(--night);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+    }
+    .contact-links { margin-top: 2.5rem; border-top: 1px solid var(--rule-dark); }
+    .contact-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--rule-dark);
+      text-decoration: none;
+      transition: color 0.2s ease, padding 0.25s ease;
+    }
+    .contact-links a:hover { color: var(--brass); padding-left: 0.5rem; }
+    .contact-links .k { font-family: var(--sans); font-size: 0.9rem; color: rgba(248, 239, 225, 0.5); }
+    .contact-links .v { font-size: 1.05rem; }
+
+    form {
+      background: var(--ivory);
+      color: var(--ink);
+      padding: clamp(1.8rem, 4vw, 3rem);
+      border-top: 3px solid var(--brass);
+      border-radius: 10px;
+    }
+    .field { margin-bottom: 1.5rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    label.f, legend {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 0.6rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+      font: inherit;
+      font-size: 1.02rem;
+      background: transparent;
+      color: var(--ink);
+      transition: border-color 0.2s ease;
+    }
+    input:focus, textarea:focus { outline: none; border-bottom-color: var(--wine); }
+    textarea { min-height: 110px; resize: vertical; }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; margin-top: 0.4rem; }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .check input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      margin: 0;
+      border: 1px solid var(--muted);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .check input::after {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      background: var(--ivory);
+      transform: scale(0);
+      transition: transform 0.15s ease;
+    }
+    .check input:checked { background: var(--wine); border-color: var(--wine); }
+    .check input:checked::after { transform: scale(1); }
+    .check input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .form-note { font-size: 0.82rem; color: var(--muted); margin: 1rem 0 0; }
+    .form-status { font-weight: 500; color: var(--wine); margin: 0.6rem 0 0; min-height: 1.4em; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--night);
+      color: rgba(248, 239, 225, 0.55);
+      padding: 2.2rem 0;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    footer .logo { color: var(--ivory); font-size: 1.3rem; }
+    .foot-links a { color: rgba(248, 239, 225, 0.75); text-decoration: none; margin-left: 1.5rem; }
+    .foot-links a:hover { color: var(--brass); }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .msg { animation: none; opacity: 1; transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero-grid, .pricing-grid, .about-grid, .contact-grid, .faq-grid, .section-head { grid-template-columns: 1fr; }
+      .hero-grid { align-items: start; }
+      .pricing-grid, .about-grid, .contact-grid { gap: 3.5rem; }
+      .faq-grid { gap: 1rem; }
+      .section-head { gap: 1.2rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step:nth-child(3) { border-left: 0; padding-left: 0; }
+      .step:nth-child(n+3) { border-top: 1px solid var(--rule-dark); margin-top: 2rem; }
+      .photo-frame { margin: 16px auto 0; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), 100% - 2.5rem); }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 78px; left: 0; right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--night);
+        border-bottom: 1px solid var(--rule-dark);
+        padding: 0.5rem 1.25rem 1.5rem;
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 0.9rem 0; font-size: 1.05rem; border-bottom: 1px solid var(--rule-dark); }
+      .nav-links .btn { display: inline-flex; margin-top: 1rem; border-bottom: 0; }
+      header.menu-open { background: var(--night); }
+      .pain-grid, .services-grid, .steps, .row, .checks, .facts { grid-template-columns: 1fr; }
+      .pain, .pain:nth-child(even) { padding: 1.8rem 0; border-right: 0; }
+      .pain:nth-child(odd) { border-right: 0; }
+      .service { padding: 2rem 1.5rem; }
+      .step, .step + .step { padding: 1.8rem 0 0; border-left: 0; }
+      .step + .step { border-top: 1px solid var(--rule-dark); margin-top: 1.8rem; }
+      .fact, .fact + .fact { padding: 0.9rem 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+      .hero-meta { gap: 1.5rem 2.5rem; }
+      .foot-links a { margin: 0 1.5rem 0 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header id="top">
+    <div class="wrap nav">
+      <a href="#top" class="logo">Joey Loveland<i>.</i></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="btn btn-brass">Get in touch</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="label">Remote business support — West Sussex, UK</span>
+          <h1>Your remote <em>right hand</em> for the running of your business.</h1>
+          <p class="lead">You focus on the work you're good at. I take care of what's behind it: answering customers, keeping track of the money and sorting the admin, all remotely and set up to suit how you already work.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-brass">Start a conversation <span class="arrow">→</span></a>
+            <a href="#services" class="btn btn-line">What I do</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Free</strong>first conversation</div>
+            <div><strong>24 hrs</strong>reply time</div>
+            <div><strong>UK-wide</strong>fully remote</div>
+          </div>
+        </div>
+
+        <div class="reveal" aria-hidden="true">
+          <div class="log">
+            <div class="log-head">
+              <span>WhatsApp · Barbershop</span>
+              <span class="live">AI assistant</span>
+            </div>
+            <div class="log-body" id="log-body"></div>
+            <div class="log-foot">Example: an assistant taking a booking at 10:47pm while the owner's off the clock.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAIN POINTS ================= -->
+    <section>
+      <div class="wrap">
+        <div class="reveal">
+          <span class="label">Sound familiar?</span>
+          <h2>Running a business means doing <em>ten jobs</em> at once.</h2>
+          <p class="lead">Most small business owners don't need another app. They need someone who'll set things up properly and keep them running.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain reveal">
+            <span class="num">01</span>
+            <div>
+              <div class="q">"I'm answering messages at 11pm."</div>
+              <p>Customers expect quick replies, and every slow reply risks losing the sale.</p>
+            </div>
+          </div>
+          <div class="pain reveal">
+            <span class="num">02</span>
+            <div>
+              <div class="q">"Did we actually make money this month?"</div>
+              <p>Takings, costs and receipts are spread across apps, banks and shoeboxes.</p>
+            </div>
+          </div>
+          <div class="pain reveal">
+            <span class="num">03</span>
+            <div>
+              <div class="q">"The admin eats my evenings."</div>
+              <p>Invoices, bookings, follow-ups and spreadsheets all take time away from the actual work.</p>
+            </div>
+          </div>
+          <div class="pain reveal">
+            <span class="num">04</span>
+            <div>
+              <div class="q">"Our website is out of date."</div>
+              <p>Or there isn't one at all, and customers can't find you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Services</span>
+            <h2>The behind-the-scenes side, <em>handled.</em></h2>
+          </div>
+          <p class="lead">Pick one area or combine a few. Everything is shaped around how your business already runs, not a template.</p>
+        </div>
+
+        <div class="services-grid reveal">
+          <article class="service featured">
+            <div class="service-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+              <span class="idx">01 / Most asked about</span>
+            </div>
+            <h3>WhatsApp &amp; AI customer assistants</h3>
+            <p>An assistant that answers your customers straight away, day or night, in your business's tone. It can answer the usual questions, take bookings and pass anything tricky to you.</p>
+            <ul>
+              <li>Instant answers to FAQs, prices and opening hours</li>
+              <li>Booking and enquiry handling</li>
+              <li>Hands off to you when a human is needed</li>
+              <li>I monitor it and improve it over time</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+              <span class="idx">02</span>
+            </div>
+            <h3>Revenue &amp; cost tracking</h3>
+            <p>A clear picture of what's coming in, what's going out and where you could save, without spending your Sunday on spreadsheets.</p>
+            <ul>
+              <li>Simple income and expense tracking set up for you</li>
+              <li>Monthly summaries in plain English</li>
+              <li>Spotting costs that creep up or don't pay off</li>
+              <li>Tidy records ready to hand to your accountant</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 14h3M8 17h6"/></svg>
+              <span class="idx">03</span>
+            </div>
+            <h3>Remote admin &amp; operations</h3>
+            <p>A dependable extra pair of hands, working remotely, for the jobs that keep everything ticking over.</p>
+            <ul>
+              <li>Invoices, reminders and customer follow-ups</li>
+              <li>Organising bookings, rotas and supplier info</li>
+              <li>Automating repetitive tasks where it makes sense</li>
+              <li>Finding and setting up the right tools</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <div class="service-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span class="idx">04</span>
+            </div>
+            <h3>Websites</h3>
+            <p>Clean, simple websites built from scratch that show customers what you do and how to get in touch.</p>
+            <ul>
+              <li>Small business websites and landing pages</li>
+              <li>Refreshes of tired or broken sites</li>
+              <li>Contact and booking forms that send enquiries straight to you</li>
+              <li>Ongoing updates as your business changes</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="process dark">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">How it works</span>
+            <h2>Simple, flexible and <em>built around you.</em></h2>
+          </div>
+          <p class="lead">No contracts to decipher and no jargon. Just a clear plan and someone who sees it through.</p>
+        </div>
+        <div class="steps reveal">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>Chat</h3>
+            <p>A free, relaxed call or message. You tell me how the business runs and what's eating your time.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>Plan</h3>
+            <p>I suggest what would make the biggest difference, with a clear scope and a price agreed before anything starts.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>Set up</h3>
+            <p>I build it and get it running, then show you how it works. No surprises.</p>
+          </div>
+          <div class="step">
+            <span class="n">4</span>
+            <h3>Support</h3>
+            <p>If you want, I stay on remotely to keep it running, make tweaks and pick up new jobs as they come.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="wrap pricing-grid">
+        <div class="reveal">
+          <span class="label">Pricing</span>
+          <h2>No set price list, because <em>no two businesses</em> are the same.</h2>
+          <p class="lead">A café, a builder and a barber all need different things. I'd rather understand yours first and give you a fair price for what will actually help. You'll always know the cost before any work starts.</p>
+          <a href="#contact" class="btn btn-wine" style="margin-top:1rem;">Talk it through <span class="arrow">→</span></a>
+        </div>
+        <div class="options reveal">
+          <div class="option">
+            <span class="num">A</span>
+            <div>
+              <strong>One-off projects</strong>
+              <span>Set something up once, like an AI assistant, a tracking system or a website, and hand it over.</span>
+            </div>
+          </div>
+          <div class="option">
+            <span class="num">B</span>
+            <div>
+              <strong>Ongoing remote support</strong>
+              <span>A regular arrangement where I look after the jobs you'd rather not, month to month.</span>
+            </div>
+          </div>
+          <div class="option">
+            <span class="num">C</span>
+            <div>
+              <strong>A bit of both</strong>
+              <span>Start with a project, then keep me on for as much or as little support as you need.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <div class="photo-frame">
+            <img src="profilepic.jpg" alt="Joey Loveland" id="profile-pic">
+            <div class="photo-fallback" id="photo-fallback" aria-hidden="true">JL</div>
+          </div>
+          <p class="photo-caption">Joey Loveland — West Sussex</p>
+        </div>
+        <div class="reveal">
+          <span class="label">About</span>
+          <h2>Hi, I'm <em>Joey.</em></h2>
+          <p class="lead">I'm based in West Sussex and I help small businesses run more smoothly, remotely.</p>
+          <p>I started out building websites for local businesses. I soon noticed the website was rarely the biggest problem. Owners were losing hours to unanswered messages, messy finances and admin that never ended. So that's what I focus on now.</p>
+          <p>I'm practical, quick to reply and honest about what will actually help. Sometimes that's a clever AI setup, and sometimes it's just a better spreadsheet. Either way, I'll explain it in plain English and stick around if you need me.</p>
+          <dl class="facts">
+            <div class="fact"><dt>Based in</dt><dd>West Sussex</dd></div>
+            <div class="fact"><dt>Working</dt><dd>Fully remote</dd></div>
+            <div class="fact"><dt>Replies</dt><dd>Within 24 hours</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="wrap faq-grid">
+        <div class="reveal">
+          <span class="label">FAQ</span>
+          <h2>Good <em>questions.</em></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Do we need to meet in person?</summary>
+            <p>No. Everything can be done remotely by phone, video call, WhatsApp or email. If you're local to West Sussex and would rather meet, that can be arranged too.</p>
+          </details>
+          <details>
+            <summary>What can a WhatsApp AI assistant actually do?</summary>
+            <p>It can answer common questions such as prices, opening hours and availability, take enquiries or bookings, and send customers to the right place, all in a tone that sounds like your business. Anything it isn't sure about gets passed to you. I set it up, test it with you and keep improving it.</p>
+          </details>
+          <details>
+            <summary>Are you an accountant?</summary>
+            <p>No. I set up and keep on top of tracking your revenue and costs, so you can see clearly how the business is doing and your records are tidy. Tax returns and formal accounts stay with your accountant, and I'll make their job easier.</p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>It depends on what you need. That's why there's no fixed price list. After a free chat I'll give you a clear price for a one-off project or a monthly arrangement, and nothing starts until you're happy with it.</p>
+          </details>
+          <details>
+            <summary>I'm not very techy. Is that a problem?</summary>
+            <p>Not at all. That's what I'm here for. I'll set everything up, explain it simply and handle the technical side so you don't have to.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact dark">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <span class="label">Get in touch</span>
+          <h2>Let's see how I can <em>help.</em></h2>
+          <p class="lead">Tell me a bit about your business and what's taking up your time. I'll get back to you within 24 hours.</p>
+          <div class="contact-links">
+            <a href="mailto:joeylweb@gmail.com"><span class="k">Email</span><span class="v">joeylweb@gmail.com</span></a>
+            <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Joey Loveland ↗</span></a>
+            <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@jlwebsites ↗</span></a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="reveal" novalidate>
+          <div class="row">
+            <div class="field">
+              <label class="f" for="name">Your name</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="f" for="business">Business name</label>
+              <input type="text" id="business" name="business" autocomplete="organization">
+            </div>
+          </div>
+          <div class="field">
+            <label class="f" for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <fieldset>
+            <legend>What could you use help with?</legend>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="help" value="WhatsApp / AI assistant">WhatsApp / AI assistant</label>
+              <label class="check"><input type="checkbox" name="help" value="Revenue & cost tracking">Revenue &amp; costs</label>
+              <label class="check"><input type="checkbox" name="help" value="Admin & operations">Admin &amp; operations</label>
+              <label class="check"><input type="checkbox" name="help" value="Website">Website</label>
+              <label class="check"><input type="checkbox" name="help" value="Not sure yet">Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="f" for="message">Tell me a bit more</label>
+            <textarea id="message" name="message" placeholder="What does your business do, and what's taking up most of your time?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-wine">Send message <span class="arrow">→</span></button>
+          <p class="form-note">This opens your email app with your message ready to send.</p>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="logo">Joey Loveland<i style="color:var(--brass)">.</i></a>
+      <div>© <span id="year"></span> Joey Loveland · Remote business support, West Sussex</div>
+      <div class="foot-links">
+        <a href="mailto:joeylweb@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CONTACT_EMAIL = "joeylweb@gmail.com";
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Footer year */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* Profile picture fallback (shows "JL" if profilepic.jpg is missing) */
+      var pic = document.getElementById("profile-pic");
+      var fallback = document.getElementById("photo-fallback");
+      function showFallback() {
+        pic.style.display = "none";
+        fallback.style.display = "grid";
+      }
+      pic.addEventListener("error", showFallback);
+      if (pic.complete && pic.naturalWidth === 0) showFallback();
+
+      /* Header background on scroll */
+      var header = document.querySelector("header");
+      function onScroll() {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* Mobile menu */
+      var toggle = document.querySelector(".menu-toggle");
+      var links = document.getElementById("nav-links");
+      function setMenu(open) {
+        links.classList.toggle("open", open);
+        header.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      toggle.addEventListener("click", function () {
+        setMenu(!links.classList.contains("open"));
+      });
+      links.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setMenu(false); });
+      });
+
+      /* Reveal on scroll */
+      var reveals = document.querySelectorAll(".reveal");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function (el) { io.observe(el); });
+      }
+
+      /* Hero message log demo */
+      var log = document.getElementById("log-body");
+      var script = [
+        { who: "in",  name: "Customer · 22:47",  text: "Hi, are you open Sunday? Need cuts for me and my son." },
+        { who: "out", name: "Assistant · 22:47", text: "Hi! Yes, we're open Sunday 10am–4pm. I've got 11:30 or 2:15 free for two people. Which works best?" },
+        { who: "in",  name: "Customer · 22:48",  text: "2:15 please." },
+        { who: "out", name: "Assistant · 22:48", text: "Booked: two cuts, Sunday at 2:15. I'll send you a reminder the day before. See you then." }
+      ];
+
+      function addMsg(m) {
+        var d = document.createElement("div");
+        d.className = "msg " + m.who;
+        var w = document.createElement("span");
+        w.className = "who";
+        w.textContent = m.name;
+        var p = document.createElement("p");
+        p.textContent = m.text;
+        d.appendChild(w);
+        d.appendChild(p);
+        log.appendChild(d);
+      }
+
+      function runLog() {
+        log.innerHTML = "";
+        if (reduceMotion) { script.forEach(addMsg); return; }
+        var i = 0;
+        function next() {
+          if (i >= script.length) { setTimeout(runLog, 6500); return; }
+          var m = script[i++];
+          if (m.who === "out") {
+            var t = document.createElement("div");
+            t.className = "typing-line";
+            t.textContent = "Assistant is typing";
+            log.appendChild(t);
+            setTimeout(function () {
+              t.remove();
+              addMsg(m);
+              setTimeout(next, 1700);
+            }, 1300);
+          } else {
+            addMsg(m);
+            setTimeout(next, 1300);
+          }
+        }
+        setTimeout(next, 700);
+      }
+      runLog();
+
+      /* Contact form -> opens email app (GitHub Pages can't process forms itself) */
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("form-status");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        function val(id) { return document.getElementById(id).value.trim(); }
+        var name = val("name");
+        var email = val("email");
+        var business = val("business");
+        var message = val("message");
+        var help = Array.prototype.slice.call(form.querySelectorAll('input[name="help"]:checked'))
+          .map(function (c) { return c.value; });
+
+        if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+          status.textContent = "Please add your name and a valid email address.";
+          return;
+        }
+
+        var subject = "Enquiry from " + name + (business ? " (" + business + ")" : "");
+        var body =
+          "Name: " + name + "\n" +
+          "Business: " + (business || "-") + "\n" +
+          "Email: " + email + "\n" +
+          "Interested in: " + (help.length ? help.join(", ") : "-") + "\n\n" +
+          (message || "");
+
+        window.location.href = "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+
+        status.textContent = "Opening your email app. Just hit send.";
+      });
+    })();
+  </script>
+</body>
+</html>

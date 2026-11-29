@@ -10,7 +10,7 @@
   <meta property="og:description" content="Your remote right hand for the behind-the-scenes running of your business.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joeyloveland.com/">
-  <meta property="og:image" content="Joey_office.png">
+  <meta property="og:image" content="profilepic.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -932,7 +932,7 @@
       <div class="wrap about-grid">
         <div class="reveal">
           <div class="photo-frame">
-            <img src="Joey_office.png" alt="Joey Loveland" id="profile-pic">
+            <img src="profilepic.jpg" alt="Joey Loveland" id="profile-pic">
             <div class="photo-fallback" id="photo-fallback" aria-hidden="true">JL</div>
           </div>
           <p class="photo-caption">Joey Loveland — West Sussex</p>
@@ -1028,7 +1028,7 @@
             <textarea id="message" name="message" placeholder="What does your business do, and what's taking up most of your time?"></textarea>
           </div>
           <button type="submit" class="btn btn-wine">Send message <span class="arrow">→</span></button>
-          <p class="form-note">This opens your email app with your message ready to send.</p>
+          <p class="form-note" id="form-note">This opens your email app with your message ready to send.</p>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>
@@ -1054,12 +1054,20 @@
       "use strict";
 
       var CONTACT_EMAIL = "joeylweb@gmail.com";
+
+      /* ====================================================================
+         FORMSPREE: paste your form ID between the quotes below.
+         Your Formspree endpoint looks like https://formspree.io/f/abcdwxyz.
+         Copy only the last part (e.g. "abcdwxyz").
+         Leave it empty ("") and the form opens the visitor's email app instead.
+         ==================================================================== */
+      var FORMSPREE_ID = "";
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* Footer year */
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      
+      /* Profile picture fallback (shows "JL" if profilepic.jpg is missing) */
       var pic = document.getElementById("profile-pic");
       var fallback = document.getElementById("photo-fallback");
       function showFallback() {
@@ -1157,9 +1165,14 @@
       }
       runLog();
 
-      /* Contact form -> opens email app (GitHub Pages can't process forms itself) */
+      /* Contact form: sends via Formspree if FORMSPREE_ID is set, otherwise opens email app */
       var form = document.getElementById("contact-form");
       var status = document.getElementById("form-status");
+      var note = document.getElementById("form-note");
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var useFormspree = FORMSPREE_ID.trim() !== "";
+      if (useFormspree) note.textContent = "I'll reply within 24 hours.";
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         function val(id) { return document.getElementById(id).value.trim(); }
@@ -1176,6 +1189,33 @@
         }
 
         var subject = "Enquiry from " + name + (business ? " (" + business + ")" : "");
+
+        if (useFormspree) {
+          submitBtn.disabled = true;
+          status.textContent = "Sending...";
+          fetch("https://formspree.io/f/" + encodeURIComponent(FORMSPREE_ID.trim()), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              name: name,
+              business: business || "-",
+              email: email,
+              interested_in: help.length ? help.join(", ") : "-",
+              message: message || "-",
+              _subject: subject
+            })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("Formspree error " + res.status);
+            form.reset();
+            status.textContent = "Thanks, " + name + "! Your message has been sent. I'll be in touch within 24 hours.";
+          }).catch(function () {
+            status.textContent = "Sorry, something went wrong. Please email me directly at " + CONTACT_EMAIL + ".";
+          }).then(function () {
+            submitBtn.disabled = false;
+          });
+          return;
+        }
+
         var body =
           "Name: " + name + "\n" +
           "Business: " + (business || "-") + "\n" +

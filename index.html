@@ -15,11 +15,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <script>document.documentElement.classList.add("js");</script>
+
   <style>
     :root {
       --night: #2a1b14;        /* dark bark brown */
       --night-2: #3a261c;
-      --wine: #b5522a;         /* burnt orange / rust */
+      --wine: #a3461f;         /* burnt orange / rust (darkened for AA contrast) */
       --wine-deep: #8f3d1d;
       --brass: #e0a943;        /* mustard / golden leaf */
       --brass-light: #edc26e;
@@ -28,8 +30,9 @@
       --ivory-2: #f1e2cb;
       --paper: #fcf7ef;
       --ink: #3d2a1f;          /* soft brown text */
-      --muted: #85695a;
+      --muted: #765b4c;
       --rule: #e6d3b8;
+      --field-line: #a08a7a;   /* form field borders: 3:1 non-text contrast */
       --rule-dark: rgba(248, 239, 225, 0.14);
       --max: 1160px;
       --serif: "DM Serif Display", Georgia, serif;
@@ -50,6 +53,32 @@
       -webkit-font-smoothing: antialiased;
     }
     img { max-width: 100%; display: block; }
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: 1rem; top: -100px;
+      z-index: 100;
+      background: var(--brass);
+      color: var(--night);
+      padding: 0.75rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    main:focus { outline: none; }
+    main section[id] { scroll-margin-top: 78px; }
     a { color: inherit; }
     p { margin: 0 0 1em; }
 
@@ -380,9 +409,9 @@
     }
     .service.featured { background: var(--wine); color: var(--ivory); }
     .service.featured:hover { background: var(--wine-deep); }
-    .service.featured > p { color: rgba(248, 239, 225, 0.78); }
+    .service.featured > p { color: rgba(248, 239, 225, 0.94); }
     .service.featured .service-top svg { color: var(--brass); }
-    .service.featured .idx { color: var(--brass); }
+    .service.featured .idx { color: var(--ivory); }
     .service.featured li { border-top-color: rgba(248, 239, 225, 0.18); }
     .service.featured { grid-column: 1 / -1; }
     @media (min-width: 761px) {
@@ -583,7 +612,7 @@
       width: 100%;
       padding: 0.6rem 0;
       border: 0;
-      border-bottom: 1px solid var(--rule);
+      border-bottom: 1px solid var(--field-line);
       border-radius: 0;
       font: inherit;
       font-size: 1.02rem;
@@ -591,7 +620,8 @@
       color: var(--ink);
       transition: border-color 0.2s ease;
     }
-    input:focus, textarea:focus { outline: none; border-bottom-color: var(--wine); }
+    input:focus, textarea:focus { outline: none; border-bottom-color: var(--wine); box-shadow: 0 2px 0 0 var(--wine); }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-bottom-color: var(--wine); border-bottom-width: 2px; }
     textarea { min-height: 110px; resize: vertical; }
     fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
     .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; margin-top: 0.4rem; }
@@ -628,6 +658,11 @@
     .check input:checked::after { transform: scale(1); }
     .check input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
     .form-note { font-size: 0.82rem; color: var(--muted); margin: 1rem 0 0; }
+    .form-note a { color: var(--wine); }
+    .req { color: var(--wine); }
+    .opt { font-size: 0.8rem; color: var(--muted); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .foot-legal { width: 100%; font-size: 0.8rem; color: rgba(248, 239, 225, 0.62); margin: 0.4rem 0 0; }
     .form-status { font-weight: 500; color: var(--wine); margin: 0.6rem 0 0; min-height: 1.4em; }
 
     /* ---------- Footer ---------- */
@@ -679,8 +714,8 @@
       flex-direction: column;
     }
     .t-barber { background: radial-gradient(circle at 80% 20%, rgba(224,169,67,0.35), transparent 55%), linear-gradient(140deg, #2a1b14, #4a2e20); }
-    .t-build  { background: radial-gradient(circle at 20% 80%, rgba(42,27,20,0.35), transparent 55%), linear-gradient(140deg, #b5522a, #e0a943); }
-    .t-cafe   { background: radial-gradient(circle at 75% 75%, rgba(224,169,67,0.3), transparent 55%), linear-gradient(140deg, #4f5630, #7d8650); }
+    .t-build  { background: radial-gradient(circle at 80% 20%, rgba(224,169,67,0.35), transparent 55%), linear-gradient(140deg, #8f3d1d, #b5522a); }
+    .t-cafe   { background: radial-gradient(circle at 75% 75%, rgba(224,169,67,0.25), transparent 55%), linear-gradient(140deg, #3f4526, #6b7340); }
     .browser-bar {
       display: flex;
       align-items: center;
@@ -698,12 +733,13 @@
       margin-left: 0.6rem;
       flex: 1;
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.75);
+      color: #fff;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 4px;
       padding: 0.15rem 0.6rem;
     }
     .thumb-title {
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
       flex: 1;
       display: grid;
       place-items: center;
@@ -743,13 +779,15 @@
     }
 
     /* ---------- Reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    /* Content is only hidden for the fade-in when JavaScript runs, so the page still shows without JS */
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
       .msg { animation: none; opacity: 1; transform: none; }
+      .live::before, .typing-line::after { animation: none; }
     }
 
     /* ---------- Responsive ---------- */
@@ -796,12 +834,13 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ================= HEADER ================= -->
   <header id="top">
-    <div class="wrap nav">
+    <nav class="wrap nav" aria-label="Main">
       <a href="#top" class="logo">Joey Loveland<i>.</i></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
@@ -813,10 +852,10 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact" class="btn btn-brass">Get in touch</a></li>
       </ul>
-    </div>
+    </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ================= HERO ================= -->
     <section class="hero">
@@ -826,12 +865,12 @@
           <h1>Your remote <em>right hand</em> for the running of your business.</h1>
           <p class="lead">You focus on the work you're good at. I take care of what's behind it: answering customers, sorting the admin and keeping your website working for you, all remotely and set up to suit how you already work.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-brass">Start a conversation <span class="arrow">→</span></a>
+            <a href="#contact" class="btn btn-brass">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
             <a href="#services" class="btn btn-line">What I do</a>
           </div>
           <div class="hero-meta">
             <div><strong>Free</strong>first conversation</div>
-            <div><strong>24 hrs</strong>reply time</div>
+            <div><strong>24 hrs</strong>usual reply time</div>
             <div><strong>UK-wide</strong>fully remote</div>
           </div>
         </div>
@@ -843,7 +882,7 @@
               <span class="live">AI assistant</span>
             </div>
             <div class="log-body" id="log-body"></div>
-            <div class="log-foot">Example: an assistant taking a booking at 10:47pm while the owner's off the clock.</div>
+            <div class="log-foot">Illustrative example: an assistant taking a booking at 10:47pm while the owner's off the clock.</div>
           </div>
         </div>
       </div>
@@ -905,7 +944,7 @@
           <article class="service featured">
             <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-              <span class="idx">01 / Most asked about</span>
+              <span class="idx">01 / Featured</span>
             </div>
             <h3>WhatsApp &amp; AI customer assistants</h3>
             <p>An assistant that answers your customers straight away, day or night, in your business's tone. It can answer the usual questions, take bookings and pass anything tricky to you.</p>
@@ -992,7 +1031,7 @@
           <span class="label">Pricing</span>
           <h2>No set price list, because <em>no two businesses</em> are the same.</h2>
           <p class="lead">A café, a builder and a barber all need different things. I'd rather understand yours first and give you a fair price for what will actually help. You'll always know the cost before any work starts.</p>
-          <a href="#contact" class="btn btn-wine" style="margin-top:1rem;">Talk it through <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-wine" style="margin-top:1rem;">Talk it through <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="options reveal">
           <div class="option">
@@ -1028,46 +1067,46 @@
             <span class="label">Website work</span>
             <h2>A few things <em>I've built.</em></h2>
           </div>
-          <p class="lead">Demo sites for different kinds of local business, each designed and built from scratch.</p>
+          <p class="lead">Demo sites I designed and built from scratch to show what's possible for different kinds of local business. The businesses are fictional.</p>
         </div>
 
         <div class="work-grid">
           <a class="work-card reveal" href="https://joeyfreelance.github.io/Barber_Web_Demo" target="_blank" rel="noopener">
             <div class="work-thumb t-barber">
-              <div class="browser-bar"><i></i><i></i><i></i><span>Barbershop</span></div>
-              <div class="thumb-title">Barbershop</div>
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Barbershop</span></div>
+              <div class="thumb-title" aria-hidden="true">Barbershop</div>
             </div>
             <div class="work-info">
-              <span class="work-type">Barbershop</span>
+              <span class="work-type">Demo · Barbershop</span>
               <h3>Bold and modern</h3>
               <p>Services, prices and booking, styled for a sharp local barber.</p>
-              <span class="work-link">View site <span class="arrow">→</span></span>
+              <span class="work-link">View demo site <span class="sr-only">(opens in a new tab)</span><span class="arrow" aria-hidden="true">→</span></span>
             </div>
           </a>
 
           <a class="work-card reveal" href="https://joeyfreelance.github.io/construction_web_demo/" target="_blank" rel="noopener">
             <div class="work-thumb t-build">
-              <div class="browser-bar"><i></i><i></i><i></i><span>Construction</span></div>
-              <div class="thumb-title">Construction</div>
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Construction</span></div>
+              <div class="thumb-title" aria-hidden="true">Construction</div>
             </div>
             <div class="work-info">
-              <span class="work-type">Construction firm</span>
+              <span class="work-type">Demo · Construction firm</span>
               <h3>Solid and trustworthy</h3>
               <p>Projects, services and quote requests for a building company.</p>
-              <span class="work-link">View site <span class="arrow">→</span></span>
+              <span class="work-link">View demo site <span class="sr-only">(opens in a new tab)</span><span class="arrow" aria-hidden="true">→</span></span>
             </div>
           </a>
 
           <a class="work-card reveal" href="https://joeyfreelance.github.io/cafe_demo_web/" target="_blank" rel="noopener">
             <div class="work-thumb t-cafe">
-              <div class="browser-bar"><i></i><i></i><i></i><span>Café</span></div>
-              <div class="thumb-title">Café</div>
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Café</span></div>
+              <div class="thumb-title" aria-hidden="true">Café</div>
             </div>
             <div class="work-info">
-              <span class="work-type">Café</span>
+              <span class="work-type">Demo · Café</span>
               <h3>Warm and welcoming</h3>
               <p>Menu, opening hours and location for a neighbourhood café.</p>
-              <span class="work-link">View site <span class="arrow">→</span></span>
+              <span class="work-link">View demo site <span class="sr-only">(opens in a new tab)</span><span class="arrow" aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>
@@ -1079,7 +1118,7 @@
       <div class="wrap about-grid">
         <div class="reveal">
           <div class="photo-frame">
-            <img src="Joey_office.png" alt="Joey Loveland" id="profile-pic">
+            <img src="Joey_office.png" alt="Photo of Joey Loveland" id="profile-pic" width="400" height="500" loading="lazy">
             <div class="photo-fallback" id="photo-fallback" aria-hidden="true">JL</div>
           </div>
           <p class="photo-caption">Joey Loveland — West Sussex</p>
@@ -1093,7 +1132,7 @@
           <dl class="facts">
             <div class="fact"><dt>Based in</dt><dd>West Sussex</dd></div>
             <div class="fact"><dt>Working</dt><dd>Fully remote</dd></div>
-            <div class="fact"><dt>Replies</dt><dd>Within 24 hours</dd></div>
+            <div class="fact"><dt>Replies</dt><dd>Usually within 24 hours</dd></div>
           </dl>
         </div>
       </div>
@@ -1133,31 +1172,32 @@
         <div class="reveal">
           <span class="label">Get in touch</span>
           <h2>Let's see how I can <em>help.</em></h2>
-          <p class="lead">Tell me a bit about your business and what's taking up your time. I'll get back to you within 24 hours.</p>
+          <p class="lead">Tell me a bit about your business and what's taking up your time. I aim to reply within 24 hours on working days.</p>
           <div class="contact-links">
             <a href="mailto:joeylweb@gmail.com"><span class="k">Email</span><span class="v">joeylweb@gmail.com</span></a>
-            <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Joey Loveland ↗</span></a>
-            <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@jlwebsites ↗</span></a>
+            <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Joey Loveland <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></a>
+            <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@jlwebsites <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span></a>
           </div>
         </div>
 
         <form id="contact-form" class="reveal" novalidate>
+          <p class="form-note" style="margin:0 0 1.5rem;">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
           <div class="row">
             <div class="field">
-              <label class="f" for="name">Your name</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
+              <label class="f" for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" required aria-required="true" autocomplete="name" maxlength="100">
             </div>
             <div class="field">
-              <label class="f" for="business">Business name</label>
-              <input type="text" id="business" name="business" autocomplete="organization">
+              <label class="f" for="business">Business name <span class="opt">(optional)</span></label>
+              <input type="text" id="business" name="business" autocomplete="organization" maxlength="120">
             </div>
           </div>
           <div class="field">
-            <label class="f" for="email">Email</label>
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <label class="f" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required aria-required="true" autocomplete="email" maxlength="200">
           </div>
           <fieldset>
-            <legend>What could you use help with?</legend>
+            <legend>What could you use help with? <span class="opt">(optional)</span></legend>
             <div class="checks">
               <label class="check"><input type="checkbox" name="help" value="WhatsApp / AI assistant">WhatsApp / AI assistant</label>
               <label class="check"><input type="checkbox" name="help" value="Admin & operations">Admin &amp; operations</label>
@@ -1166,11 +1206,16 @@
             </div>
           </fieldset>
           <div class="field">
-            <label class="f" for="message">Tell me a bit more</label>
-            <textarea id="message" name="message" placeholder="What does your business do, and what's taking up most of your time?"></textarea>
+            <label class="f" for="message">Tell me a bit more <span class="opt">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="3000" aria-describedby="message-hint" placeholder="What does your business do, and what's taking up most of your time?"></textarea>
+            <p class="form-note" id="message-hint" style="margin-top:0.4rem;">Please don't include passwords, bank details or other sensitive information.</p>
           </div>
-          <button type="submit" class="btn btn-wine">Send message <span class="arrow">→</span></button>
-          <p class="form-note" id="form-note">This opens your email app with your message ready to send.</p>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-wine">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-note" id="form-note">Your details are only used to reply to your enquiry. See the <a href="privacy.html">privacy notice</a>.</p>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>
@@ -1185,9 +1230,11 @@
       <div>© <span id="year"></span> Joey Loveland · Remote business support, West Sussex</div>
       <div class="foot-links">
         <a href="mailto:joeylweb@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/joey-loveland-a73aa9412/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.instagram.com/jlwebsites/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="privacy.html">Privacy</a>
       </div>
+      <p class="foot-legal">Joey Loveland, sole trader, West Sussex, England · joeylweb@gmail.com<!-- ADD a postal/business address here once you have one, e.g. " · Postal address: ..." --></p>
     </div>
   </footer>
 
@@ -1281,7 +1328,7 @@
         if (reduceMotion) { script.forEach(addMsg); return; }
         var i = 0;
         function next() {
-          if (i >= script.length) { setTimeout(runLog, 6500); return; }
+          if (i >= script.length) return; /* plays once, no endless loop */
           var m = script[i++];
           if (m.who === "out") {
             var t = document.createElement("div");
@@ -1308,7 +1355,7 @@
       var note = document.getElementById("form-note");
       var submitBtn = form.querySelector('button[type="submit"]');
       var useFormspree = FORMSPREE_ID.trim() !== "";
-      if (useFormspree) note.textContent = "I'll reply within 24 hours.";
+      
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1320,8 +1367,20 @@
         var help = Array.prototype.slice.call(form.querySelectorAll('input[name="help"]:checked'))
           .map(function (c) { return c.value; });
 
-        if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-          status.textContent = "Please add your name and a valid email address.";
+        // Spam trap: real visitors never see or fill this field
+        if (document.getElementById("website").value) return;
+
+        var nameEl = document.getElementById("name");
+        var emailEl = document.getElementById("email");
+        var nameOk = !!name;
+        var emailOk = /^\S+@\S+\.\S+$/.test(email);
+        nameEl.setAttribute("aria-invalid", nameOk ? "false" : "true");
+        emailEl.setAttribute("aria-invalid", emailOk ? "false" : "true");
+        if (!nameOk || !emailOk) {
+          status.textContent = !nameOk && !emailOk
+            ? "Please add your name and a valid email address."
+            : (!nameOk ? "Please add your name." : "Please add a valid email address.");
+          (nameOk ? emailEl : nameEl).focus();
           return;
         }
 
@@ -1344,7 +1403,9 @@
           }).then(function (res) {
             if (!res.ok) throw new Error("Formspree error " + res.status);
             form.reset();
-            status.textContent = "Thanks, " + name + "! Your message has been sent. I'll be in touch within 24 hours.";
+            nameEl.removeAttribute("aria-invalid");
+            emailEl.removeAttribute("aria-invalid");
+            status.textContent = "Thanks, " + name + "! Your message has been sent. I aim to reply within 24 hours.";
           }).catch(function () {
             status.textContent = "Sorry, something went wrong. Please email me directly at " + CONTACT_EMAIL + ".";
           }).then(function () {

@@ -688,6 +688,133 @@
     .foot-links a { color: rgba(248, 239, 225, 0.75); text-decoration: none; margin-left: 1.5rem; }
     .foot-links a:hover { color: var(--brass); }
 
+    /* ---------- Client work ---------- */
+    .clients { background: var(--night); }
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+    }
+    .client-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ivory);
+      background: var(--night-2);
+      border: 1px solid var(--rule-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .client-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brass);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    }
+    .client-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* HNM: brick pattern over warm brown */
+    .t-hnm {
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0 2px, transparent 2px 56px),
+        radial-gradient(circle at 85% 15%, rgba(224,169,67,0.35), transparent 55%),
+        linear-gradient(140deg, #3a261c, #8f3d1d);
+    }
+    /* Dan's: wheel rings over moss green */
+    .t-dans {
+      background:
+        radial-gradient(circle at 82% 70%, transparent 0 58px, rgba(248,239,225,0.16) 58px 61px, transparent 61px),
+        radial-gradient(circle at 82% 70%, transparent 0 22px, rgba(248,239,225,0.16) 22px 24px, transparent 24px),
+        radial-gradient(circle at 18% 70%, transparent 0 58px, rgba(248,239,225,0.12) 58px 61px, transparent 61px),
+        radial-gradient(circle at 50% 10%, rgba(224,169,67,0.25), transparent 55%),
+        linear-gradient(140deg, #2e3219, #5a6136);
+    }
+    .client-thumb .browser-bar span { color: #fff; }
+    .client-name {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.5s ease;
+    }
+    .client-name small {
+      display: block;
+      margin-top: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      text-shadow: none;
+    }
+    .client-card:hover .client-name { transform: scale(1.04); }
+    .live-badge {
+      position: absolute;
+      top: 3.1rem; right: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--night);
+      background: var(--brass);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .live-badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--night);
+    }
+    .client-info {
+      padding: 1.8rem 1.9rem 2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .client-type { font-size: 0.88rem; font-weight: 500; color: var(--brass); margin-bottom: 0.3rem; }
+    .client-info h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1.15; margin-bottom: 0.5rem; }
+    .client-info > p { color: rgba(248, 239, 225, 0.75); font-size: 0.97rem; }
+    .client-info ul { list-style: none; margin: 0.4rem 0 1.4rem; padding: 0; }
+    .client-info li {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.93rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--rule-dark);
+      color: rgba(248, 239, 225, 0.88);
+    }
+    .client-info li::before { content: "—"; color: var(--brass); flex-shrink: 0; }
+    .client-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      color: var(--brass);
+    }
+    .client-link .arrow { transition: transform 0.25s ease; }
+    .client-card:hover .client-link .arrow { transform: translateX(5px); }
+    @media (max-width: 760px) {
+      .client-grid { grid-template-columns: 1fr; }
+      .client-info { padding: 1.5rem 1.4rem 1.7rem; }
+    }
+
         /* ---------- Work ---------- */
     .work { background: var(--paper); }
     .work-grid {
@@ -851,7 +978,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#process">How it works</a></li>
         <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#clients">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact" class="btn btn-brass">Get in touch</a></li>
@@ -1063,13 +1190,66 @@
       </div>
     </section>
 
+    <!-- ================= CLIENT WORK ================= -->
+    <section id="clients" class="clients dark">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Client work</span>
+            <h2>Real sites for <em>real businesses.</em></h2>
+          </div>
+          <p class="lead">Websites I've designed and built for local businesses, both live and taking enquiries today.</p>
+        </div>
+
+        <div class="client-grid">
+          <a class="client-card reveal" href="https://hnmbuildersltd.co.uk/" target="_blank" rel="noopener">
+            <div class="client-thumb t-hnm" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span>hnmbuildersltd.co.uk</span></div>
+              <span class="live-badge">Live</span>
+              <div class="client-name">HNM Builders<small>Woking, Surrey</small></div>
+            </div>
+            <div class="client-info">
+              <span class="client-type">Client · Building contractor</span>
+              <h3>HNM Builders Ltd</h3>
+              <p>A clean, photo-led site for a Surrey builder covering bricklaying, patios, driveways and extensions.</p>
+              <ul>
+                <li>Services and a project photo gallery</li>
+                <li>Google and MyBuilder reviews</li>
+                <li>Quote request form and click-to-call</li>
+              </ul>
+              <span class="client-link">Visit live site <span class="sr-only">(opens in a new tab)</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="client-card reveal" href="https://dansbikeservice.co.uk/" target="_blank" rel="noopener">
+            <div class="client-thumb t-dans" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span>dansbikeservice.co.uk</span></div>
+              <span class="live-badge">Live</span>
+              <div class="client-name">Dan's Bike Service<small>Shoreham-by-Sea</small></div>
+            </div>
+            <div class="client-info">
+              <span class="client-type">Client · Bike repair workshop</span>
+              <h3>Dan's Bike Service</h3>
+              <p>A friendly site for a Shoreham bike workshop, with clear service prices and quick ways to get in touch.</p>
+              <ul>
+                <li>Full service and repair price list</li>
+                <li>Gallery, reviews and FAQs</li>
+                <li>WhatsApp, call and opening hours up front</li>
+              </ul>
+              <span class="client-link">Visit live site <span class="sr-only">(opens in a new tab)</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
         <!-- ================= WORK ================= -->
     <section id="work" class="work">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="label">Website work</span>
-            <h2>A few things <em>I've built.</em></h2>
+            <span class="label">Demo sites</span>
+            <h2>More ideas, <em>built from scratch.</em></h2>
           </div>
           <p class="lead">Demo sites I designed and built from scratch to show what's possible for different kinds of local business. The businesses are fictional.</p>
         </div>

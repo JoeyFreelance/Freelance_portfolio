@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joey Loveland | Remote Business Support – West Sussex, UK</title>
-  <meta name="description" content="Remote support for small businesses: WhatsApp AI customer assistants, revenue and cost tracking, admin and websites. Based in West Sussex, working UK-wide.">
+  <meta name="description" content="Remote support for small businesses: WhatsApp AI customer assistants, admin, automation and websites. Based in West Sussex, working UK-wide.">
   <link rel="canonical" href="https://joeyloveland.com/">
   <meta property="og:title" content="Joey Loveland | Remote Business Support">
   <meta property="og:description" content="Your remote right hand for the behind-the-scenes running of your business.">
@@ -384,6 +384,20 @@
     .service.featured .service-top svg { color: var(--brass); }
     .service.featured .idx { color: var(--brass); }
     .service.featured li { border-top-color: rgba(248, 239, 225, 0.18); }
+    .service.featured { grid-column: 1 / -1; }
+    @media (min-width: 761px) {
+      .service.featured {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr;
+        column-gap: 4rem;
+        align-items: start;
+      }
+      .service.featured .service-top { grid-column: 1 / -1; }
+      .service.featured h3 { grid-column: 1; grid-row: 2; }
+      .service.featured > p { grid-column: 1; grid-row: 3; margin-bottom: 0; }
+      .service.featured ul { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
+    }
 
     /* ---------- Process ---------- */
     .process {
@@ -810,7 +824,7 @@
         <div class="reveal">
           <span class="label">Remote business support — West Sussex, UK</span>
           <h1>Your remote <em>right hand</em> for the running of your business.</h1>
-          <p class="lead">You focus on the work you're good at. I take care of what's behind it: answering customers, keeping track of the money and sorting the admin, all remotely and set up to suit how you already work.</p>
+          <p class="lead">You focus on the work you're good at. I take care of what's behind it: answering customers, sorting the admin and keeping your website working for you, all remotely and set up to suit how you already work.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-brass">Start a conversation <span class="arrow">→</span></a>
             <a href="#services" class="btn btn-line">What I do</a>
@@ -854,15 +868,15 @@
           <div class="pain reveal">
             <span class="num">02</span>
             <div>
-              <div class="q">"Did we actually make money this month?"</div>
-              <p>Takings, costs and receipts are spread across apps, banks and shoeboxes.</p>
+              <div class="q">"I'm doing the same jobs every week."</div>
+              <p>Copying details, sending the same replies, chasing the same people. It adds up fast.</p>
             </div>
           </div>
           <div class="pain reveal">
             <span class="num">03</span>
             <div>
               <div class="q">"The admin eats my evenings."</div>
-              <p>Invoices, bookings, follow-ups and spreadsheets all take time away from the actual work.</p>
+              <p>Emails, bookings, follow-ups and paperwork all take time away from the actual work.</p>
             </div>
           </div>
           <div class="pain reveal">
@@ -905,28 +919,13 @@
 
           <article class="service">
             <div class="service-top">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
-              <span class="idx">02</span>
-            </div>
-            <h3>Revenue &amp; cost tracking</h3>
-            <p>A clear picture of what's coming in, what's going out and where you could save, without spending your Sunday on spreadsheets.</p>
-            <ul>
-              <li>Simple income and expense tracking set up for you</li>
-              <li>Monthly summaries in plain English</li>
-              <li>Spotting costs that creep up or don't pay off</li>
-              <li>Tidy records ready to hand to your accountant</li>
-            </ul>
-          </article>
-
-          <article class="service">
-            <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 14h3M8 17h6"/></svg>
-              <span class="idx">03</span>
+              <span class="idx">02</span>
             </div>
             <h3>Remote admin &amp; operations</h3>
             <p>A dependable extra pair of hands, working remotely, for the jobs that keep everything ticking over.</p>
             <ul>
-              <li>Invoices, reminders and customer follow-ups</li>
+              <li>Emails, reminders and customer follow-ups</li>
               <li>Organising bookings, rotas and supplier info</li>
               <li>Automating repetitive tasks where it makes sense</li>
               <li>Finding and setting up the right tools</li>
@@ -936,7 +935,7 @@
           <article class="service">
             <div class="service-top">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-              <span class="idx">04</span>
+              <span class="idx">03</span>
             </div>
             <h3>Websites</h3>
             <p>Clean, simple websites built from scratch that show customers what you do and how to get in touch.</p>
@@ -1000,7 +999,7 @@
             <span class="num">A</span>
             <div>
               <strong>One-off projects</strong>
-              <span>Set something up once, like an AI assistant, a tracking system or a website, and hand it over.</span>
+              <span>Set something up once, like an AI assistant, a booking system or a website, and hand it over.</span>
             </div>
           </div>
           <div class="option">
@@ -1089,8 +1088,8 @@
           <span class="label">About</span>
           <h2>Hi, I'm <em>Joey.</em></h2>
           <p class="lead">I'm based in West Sussex and I help small businesses run more smoothly, remotely.</p>
-          <p>I started out building websites for local businesses. I soon noticed the website was rarely the biggest problem. Owners were losing hours to unanswered messages, messy finances and admin that never ended. So that's what I focus on now.</p>
-          <p>I'm practical, quick to reply and honest about what will actually help. Sometimes that's a clever AI setup, and sometimes it's just a better spreadsheet. Either way, I'll explain it in plain English and stick around if you need me.</p>
+          <p>I started out building websites for local businesses. I soon noticed the website was rarely the biggest problem. Owners were losing hours to unanswered messages, repetitive tasks and admin that never ended. So that's what I focus on now.</p>
+          <p>I'm practical, quick to reply and honest about what will actually help. Sometimes that's a clever AI setup, and sometimes it's just a simpler way of doing things. Either way, I'll explain it in plain English and stick around if you need me.</p>
           <dl class="facts">
             <div class="fact"><dt>Based in</dt><dd>West Sussex</dd></div>
             <div class="fact"><dt>Working</dt><dd>Fully remote</dd></div>
@@ -1115,10 +1114,6 @@
           <details>
             <summary>What can a WhatsApp AI assistant actually do?</summary>
             <p>It can answer common questions such as prices, opening hours and availability, take enquiries or bookings, and send customers to the right place, all in a tone that sounds like your business. Anything it isn't sure about gets passed to you. I set it up, test it with you and keep improving it.</p>
-          </details>
-          <details>
-            <summary>Are you an accountant?</summary>
-            <p>No. I set up and keep on top of tracking your revenue and costs, so you can see clearly how the business is doing and your records are tidy. Tax returns and formal accounts stay with your accountant, and I'll make their job easier.</p>
           </details>
           <details>
             <summary>How much does it cost?</summary>
@@ -1165,7 +1160,6 @@
             <legend>What could you use help with?</legend>
             <div class="checks">
               <label class="check"><input type="checkbox" name="help" value="WhatsApp / AI assistant">WhatsApp / AI assistant</label>
-              <label class="check"><input type="checkbox" name="help" value="Revenue & cost tracking">Revenue &amp; costs</label>
               <label class="check"><input type="checkbox" name="help" value="Admin & operations">Admin &amp; operations</label>
               <label class="check"><input type="checkbox" name="help" value="Website">Website</label>
               <label class="check"><input type="checkbox" name="help" value="Not sure yet">Not sure yet</label>
